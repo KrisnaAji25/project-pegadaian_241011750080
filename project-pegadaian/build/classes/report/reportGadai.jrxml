@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reportGadai" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e1111111-1111-4111-8111-111111111111">
+	<queryString language="SQL">
+		<![CDATA[SELECT * FROM tb_gadai ORDER BY no_gadai ASC]]>
+	</queryString>
+	<field name="no_gadai" class="java.lang.String"/>
+	<field name="nama_nasabah" class="java.lang.String"/>
+	<field name="nama_barang" class="java.lang.String"/>
+	<field name="kategori" class="java.lang.String"/>
+	<field name="nilai_pinjaman" class="java.lang.Object"/>
+	<field name="tgl_gadai" class="java.lang.Object"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="keterangan" class="java.lang.String"/>
+	<title>
+		<band height="54" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="10" width="802" height="34" uuid="e2222222-2222-4222-8222-222222222222"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN DATA PEGADAIAN BARANG]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="24" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="70" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111111"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[No. Gadai]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="70" y="0" width="120" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111112"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Nama Nasabah]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="190" y="0" width="140" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111113"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Nama Barang]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="330" y="0" width="100" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111114"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Kategori]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="430" y="0" width="90" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111115"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Pinjaman (Rp)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="520" y="0" width="80" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111116"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Tgl. Gadai]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="600" y="0" width="60" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111117"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="660" y="0" width="142" height="24" backcolor="#E2E8F0" uuid="f1111111-1111-4111-8111-111111111118"/>
+				<box><pen lineWidth="0.8"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+				<text><![CDATA[Keterangan]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="70" height="20" uuid="a1111111-1111-4111-8111-111111111111"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{no_gadai}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="70" y="0" width="120" height="20" uuid="a1111111-1111-4111-8111-111111111112"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{nama_nasabah}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="190" y="0" width="140" height="20" uuid="a1111111-1111-4111-8111-111111111113"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{nama_barang}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="330" y="0" width="100" height="20" uuid="a1111111-1111-4111-8111-111111111114"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{kategori}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="430" y="0" width="90" height="20" uuid="a1111111-1111-4111-8111-111111111115"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA["" + $F{nilai_pinjaman}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="520" y="0" width="80" height="20" uuid="a1111111-1111-4111-8111-111111111116"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA["" + $F{tgl_gadai}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="600" y="0" width="60" height="20" uuid="a1111111-1111-4111-8111-111111111117"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="660" y="0" width="142" height="20" uuid="a1111111-1111-4111-8111-111111111118"/>
+				<box leftPadding="4" rightPadding="4"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
